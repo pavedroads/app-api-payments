@@ -1,4 +1,4 @@
-// Prints one line of JSON for each thing that happened. The platform collects them: pave app logs starter-app
+// Prints one line of JSON for each thing that happened. The platform collects them: pave app logs payments
 import { component } from './app.ts'
 import { here } from './traces.ts'
 
