@@ -5,9 +5,9 @@
 | Command | What it does |
 |---|---|
 | `npm ci` | Fetches the packages, exactly as they stand in `package-lock.json` |
-| `npm test` | Checks the types and runs every test. It takes seconds and needs nothing else |
+| `npm test` | Checks the types and runs every test. It takes half a minute and needs nothing else |
 | `npm run build` | Puts everything the image needs into `build/` |
-| `pave app run` | Starts the app with a small database of its own and made-up secrets |
+| `pave app run` | Starts both components with a database and a topic of their own, made-up secrets, and a played ledger and card processor |
 | `pave app check` | The same checks as on a pull request, and a plan of what would change |
 
 ## In our environments

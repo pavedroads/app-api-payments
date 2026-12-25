@@ -1,6 +1,6 @@
 # When payments fails at 3 am
 
-Nobody expects you to mend the code at night. Bring back what worked, then write down what you saw.
+Nobody expects you to mend the code at night. Bring back what worked, then write down what you saw. No payment gets lost while you look: each one stands in the database before the card processor hears of it.
 
 1. **Was there a release today?** `pave app status payments` says so. Then go back, that takes less than five minutes:
 
@@ -11,12 +11,32 @@ Nobody expects you to mend the code at night. Bring back what worked, then write
 
    | You read | It means | Do this |
    |---|---|---|
-   | `a call failed`, with `at` | A mistake in our code. `at` names the file and the line | Go back if it is new. Else leave it for the morning, if only a few calls fail |
+   | `no answer about a payment yet`, now and then | The card processor was slow. We ask again by ourselves | Nothing |
+   | The same for every payment, `error` is `NoAnswer` | The card processor is down. Customers read that we do not know yet | Call the card processor. Later every payment gets its answer by itself |
+   | The same for every payment, with a `code` such as 401 | It answers, and refuses us. 401: it does not know our key. 403: nobody may call it from this environment | Look whether `CARD_PROCESSOR_KEY` is new: `pave secret list payments`. Once it lets us in, the payments go on by themselves |
+   | `could not write a payment down` | Our database does not answer. No money is taken | Look at the database on the page of the app |
+   | `waits for an answer`, topic `payment-made` | ledger is down. The messages wait for it | Nothing here. Look at ledger |
+   | `message failed`, topic `payment-made` | ledger said no to an entry, and `code` is its status. The message comes five times, and is then put aside | One can wait for the morning. If all fail, look for a release of ledger today |
+   | `the outbox waits` | The topic is down. Customers can still pay | Nothing, if it ends within minutes. The messages go out later |
    | `failed`, right after a start | The program can't start. `at` says where: a setting, a secret or the database | Compare `app.yaml` with the last version that ran |
-   | `message failed` | A message could not be worked through. It comes again, five times in all, and is then put aside | One message can wait. If all fail, look at what the worker calls |
-   | `called payments: blocked` | `app.yaml` here or there does not allow this call | Nothing at night, unless it is new. Then go back |
    | Nothing at all | It may not be this app | `pave app list` shows what else is down |
 3. **It is not this app?** Its page shows whom it calls. The team of that app is on call too.
-4. **It goes on hurting somebody?** `pave app pause payments` stops it and keeps its data. One person is enough for that.
+4. **It goes on hurting somebody?** `pave app pause payments` stops it and keeps its data. One person is enough for that. Nobody can pay any more then, so think of the shops first.
 
-In the morning the team reads what you wrote, and adds a line to this table.
+Never send a payment to the card processor by hand. The app does that with the right key, and with another key a customer pays twice.
+
+## In the morning
+
+**A payment is still `asked` after a day.** Ask the card processor about it, by its number `pay_…`. We write down only what they say.
+
+**ledger lacks payments,** because messages were put aside or the topic lost its disk. Every payment stands in our database with its fee. This sends those of the last two days again, and ledger takes each one once:
+
+```sql
+insert into outbox (topic, key, message)
+select 'payment-made', payment, json_build_object(
+  'payment', payment, 'business', business, 'amount', amount, 'fee', fee, 'currency', currency,
+  'at', to_char(at at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"'))
+from payments where state = 'taken' and at > now() - interval '2 days';
+```
+
+Then add a line to the table above about what you saw.
