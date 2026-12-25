@@ -1,0 +1,9 @@
+apiVersion: pavedroads.dev/v1
+kind: App
+name: payments
+owner: checkout
+purpose: Takes a customer's payment
+tier: critical
+data: confidential
+components:
+  api: {type: api}
