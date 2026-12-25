@@ -30,7 +30,7 @@ Never send a payment to the card processor by hand. The app does that with the r
 
 **A payment is still `asked` after a day.** Ask the card processor about it, by its number `pay_…`. We write down only what they say.
 
-**ledger lacks payments,** because messages were put aside or the topic lost its disk. Every payment stands in our database with its fee. This sends those of the last two days again, and ledger takes each one once:
+**ledger lacks payments,** because messages were put aside or the topic lost its disk. Every payment stands in our database with its fee. Nobody can type into the database of production, so the next version does it. Put this into the next file in `tables/`, such as `0002-send-the-payments-again.sql`, and release it. It runs once, sends the payments of the last two days again, and ledger takes each one once:
 
 ```sql
 insert into outbox (topic, key, message)
