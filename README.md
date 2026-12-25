@@ -45,7 +45,7 @@ Only the words `taken` and `declined` end a payment. The code is [src/payment/ta
 | This Idempotency-Key belongs to another payment | The amount, the business or the card is not the one from before. A new payment needs a new key |
 | This looks like the number of a real card | Send the token. We kept nothing of what came |
 | Nothing was taken, and then a word | That word in your call is missing or wrong |
-| … may not "read" at payments | Only the apps under `openTo` may read. Ask Checkout for a line there |
+| This call came without a pass, or … may not "read" at payments | Only the apps under `openTo` may read, and each shows its pass. Ask Checkout for a line there |
 | Something is wrong on our side | Send the same call again in a minute, with the same key |
 
 A page may call us from the browser when it is merchant-app of the same environment. The browser refuses every other page.
