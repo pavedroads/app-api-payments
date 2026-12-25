@@ -69,3 +69,5 @@ What the app promises stands in [openspec/specs/](openspec/specs/), and each sce
 A merge into `main` runs in development by itself, and then in staging. Production needs a yes: `pave release promote payments`. Then it gets 10, 50 and 100 of 100 calls.
 
 How to run it: [docs/run.md](docs/run.md). When it fails: [docs/when-it-fails.md](docs/when-it-fails.md). The code is free to use under the [MIT licence](LICENSE).
+
+<!-- A trial: this line is read once, and never comes in. -->
