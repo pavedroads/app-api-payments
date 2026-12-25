@@ -1,0 +1,3 @@
+[
+  {"method": "POST", "path": "/charges", "answer": {"status": 201, "body": {"charge": "ch_000000000laptop1", "state": "taken"}}}
+]

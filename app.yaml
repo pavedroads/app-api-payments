@@ -6,4 +6,25 @@ purpose: Takes a customer's payment
 tier: critical
 data: confidential
 components:
-  api: {type: api}
+  api:
+    type: api
+    openTo:
+      public: [pay]
+      merchant-app: [read]
+      refunds: [read]
+    calls: [partner/card-processor]
+    uses: [db, payment-made]
+    settings: {FEE_PER_THOUSAND: 14, FEE_FIXED: 5}
+    secrets: [CARD_PROCESSOR_KEY]
+    objectives: {within: 500 ms}
+  recorder:
+    type: worker
+    calls: [ledger]
+    uses: [payment-made]
+resources:
+  db:
+    type: database
+    purpose: Remembers every payment
+    keep: 5 years
+    environments: {production: {size: medium}}
+  payment-made: {type: topic}
