@@ -47,3 +47,10 @@ test('The ledger says no', async t => {
   await ledger(t, 409)
   await assert.rejects(record(payment), error => !(error instanceof NoAnswer) && !(error as Error).message.includes(business))
 })
+
+test('The ledger does not let us in for a while', async t => {
+  await ledger(t, 401, 403, 404, 201)
+  // `work` of the platform holds the message after a NoAnswer without a mistake, however long it takes. Everything else is put aside after five times.
+  for (const no of [401, 403, 404]) await assert.rejects(record(payment), error => error instanceof NoAnswer && !error.mistake, `${no}`)
+  await record(payment)
+})
