@@ -18,7 +18,7 @@ test('A stranger wants to read', async t => {
   for (const path of [`/payments/${payment}`, `/payments?business=${business}`]) {
     const { status, body } = await read(path)
     assert.equal(status, 403)
-    assert.match(body.message, /public may not "read" at payments.*openTo: \{public: \[read\]\}/)
+    assert.match(body.message, /came without a pass, so payments does not know who wants to "read"/)
   }
   assert.equal((await read(`/payments/${payment}`, 'payouts')).status, 403)
 })

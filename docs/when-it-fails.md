@@ -13,11 +13,12 @@ Nobody expects you to mend the code at night. Bring back what worked, then write
    |---|---|---|
    | `no answer about a payment yet`, now and then | The card processor was slow. We ask again by ourselves | Nothing |
    | The same for every payment, `error` is `NoAnswer` | The card processor is down. Customers read that we do not know yet | Call the card processor. Later every payment gets its answer by itself |
-   | The same for every payment, with a `code` such as 401 | It answers, and refuses us. 401: it does not know our key. 403: nobody may call it from this environment | Look whether `CARD_PROCESSOR_KEY` is new: `pave secret list payments`. Once it lets us in, the payments go on by themselves |
+   | The same for every payment, `error` is `Error`, with a `code` such as 401 | It answers, and refuses us. 401: it does not know our key. 403: nobody may call it from this environment | Look whether `CARD_PROCESSOR_KEY` is new: `pave secret list payments`. Once it lets us in, the payments go on by themselves |
    | `could not write a payment down` | Our database does not answer. No money is taken | Look at the database on the page of the app |
-   | `waits for an answer`, topic `payment-made` | ledger is down. The messages wait for it | Nothing here. Look at ledger |
-   | `message failed`, topic `payment-made` | ledger said no to an entry, and `code` is its status. The message comes five times, and is then put aside | One can wait for the morning. If all fail, look for a release of ledger today |
-   | `the outbox waits` | The topic is down. Customers can still pay | Nothing, if it ends within minutes. The messages go out later |
+   | `waits for an answer`, `called` is `ledger` | ledger is down. The messages wait for it, and nothing is lost | Nothing here. Look at the page of ledger |
+   | `message failed`, or `message put aside`, topic `payment-made` | ledger said no to an entry, and `code` is its status. The message comes again after 5 seconds, 30 seconds, 2 minutes and 10 minutes. After the fifth time it is put aside, and the others go on | One can wait for the morning. If all fail, look for a release of ledger today |
+   | `the outbox waits`, `waits for the topic` or `the topic does not answer` | The topic is away. Customers can still pay, and what we want to send waits in our database | Nothing, if it ends within minutes. The messages go out later |
+   | `did not end well` | Something took too long when the program stopped. The platform starts the next one | Nothing, if the next one runs |
    | `failed`, right after a start | The program can't start. `at` says where: a setting, a secret or the database | Compare `app.yaml` with the last version that ran |
    | Nothing at all | It may not be this app | `pave app list` shows what else is down |
 3. **It is not this app?** Its page shows whom it calls. The team of that app is on call too.
