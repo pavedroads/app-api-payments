@@ -21,7 +21,7 @@ flowchart LR
 | Call | Action | Answer |
 |---|---|---|
 | `POST /payments` `{"business": "biz_…", "amount": 1250, "currency": "GBP", "card": "tok_…"}`, with an `Idempotency-Key` | `pay`, open to everybody | 201 `{"payment": "pay_…", "state": "taken"}` |
-| `GET /payments/pay_…` | `read` | the payment, with `charge`, the card processor's number for it |
+| `GET /payments/pay_…` | `read` | the payment, with `charge`, the card processor's number for it. `givenBack` is always 0: refunds knows what went back |
 | `GET /payments?business=biz_…` | `read` | `{"payments": […]}`, the newest 50. `&before=pay_…` gives the 50 before that one |
 
 An amount is a whole number of pence. A payment is `asked`, and then `taken` or `declined` for good. Our fee stands in the settings of `app.yaml`: 14 of 1000 pence, and 5 pence.
