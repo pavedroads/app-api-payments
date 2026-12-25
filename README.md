@@ -71,3 +71,4 @@ A merge into `main` runs in development by itself, and then in staging. Producti
 How to run it: [docs/run.md](docs/run.md). When it fails: [docs/when-it-fails.md](docs/when-it-fails.md). The code is free to use under the [MIT licence](LICENSE).
 
 <!-- A trial: this line is read once, and never comes in. -->
+<!-- A second line, which nobody has read. -->
