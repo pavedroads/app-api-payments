@@ -52,7 +52,7 @@ A page may call us from the browser when it is merchant-app of the same environm
 
 ## Try it
 
-You need Node 26. The last command also needs Docker and [`pave`](https://github.com/pavedroads/platform-pave/blob/main/docs/install.md).
+You need Node 26. The last command also needs Docker and [`pave`](https://github.com/pavedroads/platform-cli/blob/main/docs/install.md).
 
 ```sh
 npm ci
